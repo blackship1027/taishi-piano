@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>たいしのピアノ・チャレンジ｜スパークル編</title>
+  <meta name="theme-color" content="#1E1B4B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="たいしピアノ" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='55%25' stop-color='%231E1B4B'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='96' cy='28' r='5' fill='%23FDE047'/%3E%3Ccircle cx='28' cy='32' r='3' fill='%2338BDF8'/%3E%3Crect x='22' y='64' width='84' height='42' rx='8' fill='%23FFFFFF'/%3E%3Crect x='36' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Crect x='54' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Crect x='80' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Cpath d='M64 16 L69 32 L86 32 L72 42 L77 58 L64 48 L51 58 L56 42 L42 32 L59 32 Z' fill='%23FBBF24'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='55%25' stop-color='%231E1B4B'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='22' y='64' width='84' height='42' rx='8' fill='%23FFFFFF'/%3E%3Crect x='36' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Crect x='54' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Crect x='80' y='64' width='10' height='25' rx='3' fill='%231E293B'/%3E%3Cpath d='M64 16 L69 32 L86 32 L72 42 L77 58 L64 48 L51 58 L56 42 L42 32 L59 32 Z' fill='%23FBBF24'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --indigo-950: #0F172A;
+      --indigo-900: #1E1B4B;
+      --indigo-600: #4F46E5;
+      --indigo-700: #4338CA;
+      --indigo-50: #EEF2FF;
+      --sky-50: #F0F9FF;
+      --sky-200: #BAE6FD;
+      --sky-900: #0C4A6E;
+      --amber-50: #FFFBEB;
+      --amber-100: #FEF3C7;
+      --amber-200: #FDE68A;
+      --amber-300: #FCD34D;
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --amber-700: #B45309;
+      --amber-800: #92400E;
+      --emerald-100: #D1FAE5;
+      --emerald-200: #A7F3D0;
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --rose-50: #FFF1F2;
+      --rose-200: #FECDD3;
+      --rose-500: #F43F5E;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 44px 0;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 26%, #F1F5F9 26%, #F8FAFC 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .app-wrap {
+      max-width: 576px;
+      margin: 0 auto;
+      padding: 14px 14px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Starry Hero */
+    .starry-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.25), transparent 45%),
+        linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      animation: floatStar 2.6s ease-in-out infinite;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #BAE6FD;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      margin: 2px 0 0 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .mute-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .mute-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .stats-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #BAE6FD;
+    }
+
+    .stat-val {
+      margin-top: 2px;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .stat-val.amber { color: #FCD34D; }
+    .stat-val.emerald { color: #6EE7B7; }
+    .stat-val.pink { color: #F9A8D4; }
+    .stat-denom {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .gauge-box {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .gauge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .bar-track.amber {
+      background: var(--amber-100);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .bar-fill.gacha {
+      background: linear-gradient(90deg, #FCD34D, #FACC15, #F472B6);
+    }
+    .bar-fill.goal {
+      background: linear-gradient(90deg, #FBBF24, #F97316);
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--slate-100); }
+    .nav-tab.active {
+      background: var(--indigo-600);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .ticket-dot {
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rose-500);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(244, 63, 94, 0.45);
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards & Banners */
+    .guide-banner {
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--sky-900);
+    }
+    .guide-banner p { margin: 0; }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid var(--slate-200);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card.amber-border {
+      border-color: var(--amber-200);
+    }
+    .card.rose-border {
+      border-color: var(--rose-200);
+    }
+
+    .mini-goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber-800);
+      margin-bottom: 6px;
+    }
+
+    /* Mission Card */
+    .mission-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 16px;
+      border: 2px solid var(--slate-200);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .mission-card.is-cleared {
+      border-color: var(--emerald-200);
+    }
+    .mission-card.is-practicing {
+      border-color: var(--amber-400);
+      background: #FFFDF5;
+    }
+
+    .mission-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mission-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mission-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--indigo-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .mission-card.is-cleared .mission-emoji {
+      background: var(--emerald-100);
+    }
+
+    .mission-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      background: var(--indigo-600);
+      color: #FFFFFF;
+    }
+    .mission-card.is-cleared .step-pill {
+      background: var(--emerald-500);
+    }
+
+    .cleared-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald-600);
+    }
+
+    .practicing-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #D97706;
+    }
+
+    .mission-title {
+      margin: 3px 0 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-800);
+      line-height: 1.3;
+    }
+
+    .reward-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--amber-700);
+    }
+
+    .mission-channel {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .mission-tip {
+      margin: 6px 0 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo-700);
+      background: var(--indigo-50);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .mission-actions {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-watch, .btn-done {
+      padding: 11px 10px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.08s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn-watch:active, .btn-done:active {
+      transform: scale(0.98);
+    }
+
+    .btn-watch {
+      background: var(--slate-900);
+      color: #FFFFFF;
+    }
+    .btn-watch:hover { background: var(--slate-800); }
+
+    .btn-done {
+      background: var(--amber-400);
+      color: var(--slate-900);
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+    }
+    .btn-done:hover { background: var(--amber-500); }
+
+    .btn-done.is-cleared {
+      background: var(--emerald-500);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.25);
+    }
+    .btn-done.is-cleared:hover { background: var(--emerald-600); }
+
+    .btn-done.is-practicing {
+      background: linear-gradient(90deg, #FBBF24, #FB923C);
+      color: var(--slate-900);
+      animation: pulseRing 1.4s infinite ease-in-out;
+    }
+
+    /* Gacha & Rewards */
+    .gacha-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 18px;
+    }
+
+    .gacha-icon {
+      font-size: 48px;
+      line-height: 1;
+      animation: floatStar 2.6s ease-in-out infinite;
+    }
+
+    .gacha-btn {
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--slate-900);
+      background: linear-gradient(90deg, #FBBF24, #FB923C);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+      transition: filter 0.15s ease, transform 0.08s ease;
+    }
+    .gacha-btn:hover:not(:disabled) { filter: brightness(1.05); }
+    .gacha-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .goal-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-pill.amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-pill.emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-pill.indigo { background: var(--indigo-50); color: var(--indigo-600); }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 520px) {
+      .sticker-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .sticker-item {
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.62;
+    }
+    .sticker-item.owned {
+      opacity: 1;
+      border-color: #C7D2FE;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.08);
+    }
+
+    .sticker-emoji {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .sticker-item:not(.owned) .sticker-emoji {
+      filter: grayscale(1);
+      opacity: 0.35;
+    }
+
+    .sticker-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-700);
+      line-height: 1.25;
+    }
+
+    .rarity-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-500);
+    }
+    .rarity-tag.rare { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+    .rarity-tag.sr { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+
+    /* Parent Form */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-300);
+      font-size: 14px;
+      background: #FFFFFF;
+      color: var(--slate-800);
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    .btn-primary {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--indigo-600);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--indigo-700); }
+
+    .btn-emerald {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-emerald:hover { background: var(--emerald-700); }
+
+    .btn-danger-outline {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--rose-200);
+      background: var(--rose-50);
+      color: var(--rose-700);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .error-text {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-600);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      max-width: 360px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
+      border: 4px solid var(--amber-300);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .modal-card.plain {
+      border: none;
+      max-width: 320px;
+    }
+
+    .modal-extra {
+      width: 100%;
+      background: #FDF2F8;
+      border: 1px solid #FBCFE8;
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #BE185D;
+    }
+
+    .modal-cta {
+      margin-top: 4px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(90deg, #4F46E5, #0EA5E9);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-btn-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-wrap">
+    <!-- Starry Hero Header -->
+    <header class="starry-hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="hero-icon" aria-hidden="true">☄️</div>
+          <div>
+            <p class="hero-sub">RADWIMPS『スパークル』チャレンジ</p>
+            <h1 class="hero-title">たいしのピアノ・チャレンジ</h1>
+          </div>
+        </div>
+        <button id="muteBtn" type="button" class="mute-btn" title="おとのオン・オフ" aria-label="おとのオン・オフ">🔊</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">あつめた星</div>
+          <div class="stat-val amber">⭐ <span id="starCount">0</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">クリアした数</div>
+          <div class="stat-val emerald"><span id="clearedCount">0</span><span class="stat-denom"> / <span id="totalMissions">5</span></span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">ガチャけん</div>
+          <div class="stat-val pink">🎁 <span id="ticketCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="gauge-box">
+        <div class="gauge-row">
+          <span id="gachaGaugeLabel" style="color:#E0F2FE;">つぎの ごほうびガチャ まで あと ⭐3！</span>
+          <span id="gachaGaugeStep" style="color:#FCD34D;">0 / 3</span>
+        </div>
+        <div class="bar-track">
+          <div id="gachaGaugeBar" class="bar-fill gacha" style="width:0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-bar" aria-label="メニュー">
+      <button id="nav-missions" type="button" data-tab="missions" class="nav-tab active">🎹 チャレンジ</button>
+      <button id="nav-rewards" type="button" data-tab="rewards" class="nav-tab">
+        🎁 ごほうび
+        <span id="ticketDot" class="ticket-dot hidden">!</span>
+      </button>
+      <button id="nav-parent" type="button" data-tab="parent" class="nav-tab">⚙️ おうちの人</button>
+    </nav>
+
+    <!-- TAB 1: MISSIONS -->
+    <main id="view-missions" class="view-section">
+      <div class="guide-banner">
+        <span style="font-size:18px;">💡</span>
+        <p><strong>①動画でれんしゅう</strong> をひらいて電子ピアノでひいたら、もどって <strong>②できたね！</strong> をタップしよう！</p>
+      </div>
+
+      <div class="card amber-border" style="padding:13px 15px;">
+        <div class="mini-goal-head">
+          <span>🏆 おうちごほうび：<span id="miniGoalTitle">好きなおやつ or ゲーム＋15分</span></span>
+          <span id="miniGoalRatio">0 / 10 ⭐</span>
+        </div>
+        <div class="bar-track amber">
+          <div id="miniGoalBar" class="bar-fill goal" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="missionList" class="view-section"></div>
+    </main>
+
+    <!-- TAB 2: REWARDS -->
+    <section id="view-rewards" class="view-section hidden">
+      <div class="starry-hero gacha-box">
+        <div class="gacha-icon" aria-hidden="true">🎁</div>
+        <div>
+          <h2 style="margin:0; font-size:18px; font-weight:800;">ほしぞら ごほうびガチャ</h2>
+          <p style="margin:4px 0 0 0; font-size:12px; color:#BAE6FD;">星を3こあつめるごとに 1かい まわせるよ！</p>
+        </div>
+        <button id="pullGachaBtn" type="button" class="gacha-btn" disabled>
+          ✨ ガチャを まわす！(のこり <span id="gachaBtnTickets">0</span>かい)
+        </button>
+      </div>
+
+      <div class="card amber-border">
+        <div class="goal-card-head">
+          <h3 style="margin:0; font-size:15px; font-weight:800;">🏆 おうちごほうび券</h3>
+          <span id="goalStatusBadge" class="badge-pill amber">チャレンジ中</span>
+        </div>
+        <p id="rewardGoalName" style="margin:8px 0 10px 0; font-size:16px; font-weight:900; color:#B45309;">好きなおやつ or ゲーム＋15分</p>
+        <div class="bar-track amber" style="height:12px;">
+          <div id="rewardGoalBar" class="bar-fill goal" style="width:0%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12px; font-weight:700; color:#64748B;">
+          <span id="rewardGoalSub">あと ⭐10こ で ゲット！</span>
+          <span id="rewardGoalRatio">0 / 10 ⭐</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="goal-card-head">
+          <h3 style="margin:0; font-size:15px; font-weight:800;">📖 ほしぞらシールずかん</h3>
+          <span id="stickerProgress" class="badge-pill indigo">0 / 12</span>
+        </div>
+        <div id="stickerGrid" class="sticker-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PARENT -->
+    <section id="view-parent" class="view-section hidden">
+      <div class="card">
+        <h2 style="margin:0; font-size:16px; font-weight:800;">🏆 おうちごほうびの設定</h2>
+        <div class="form-group">
+          <label class="form-label" for="goalTitleInput">ごほうびの内容</label>
+          <input id="goalTitleInput" type="text" class="form-input" placeholder="例：好きなおやつ or ゲーム＋15分" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goalStarsInput">必要な星の数</label>
+          <input id="goalStarsInput" type="number" min="3" max="100" class="form-input" style="max-width:130px;" />
+        </div>
+        <button id="saveGoalBtn" type="button" class="btn-primary">設定をほぞんする</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0; font-size:16px; font-weight:800;">➕ 新しい曲・ミッションを追加</h2>
+        <p style="margin:6px 0 0 0; font-size:12px; color:#64748B;">YouTubeの簡単ピアノ動画URLを貼るだけで、たいしくん用のチャレンジを増やせます。</p>
+        <div class="form-group">
+          <label class="form-label" for="newTitleInput">ミッション名</label>
+          <input id="newTitleInput" type="text" class="form-input" placeholder="例：前前前世 かんたんサビ" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newUrlInput">YouTube動画のURL</label>
+          <input id="newUrlInput" type="url" class="form-input" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newTipInput">ひとことヒント（任意）</label>
+          <input id="newTipInput" type="text" class="form-input" placeholder="例：0.75ばいそくで 右手だけひいてみよう" />
+        </div>
+        <div class="inline-row">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label class="form-label" for="newStarsInput">初回ごほうび星</label>
+            <select id="newStarsInput" class="form-select" style="width:120px;">
+              <option value="2">⭐ 2こ</option>
+              <option value="3" selected>⭐ 3こ</option>
+              <option value="5">⭐ 5こ</option>
+            </select>
+          </div>
+          <button id="addMissionBtn" type="button" class="btn-emerald">ミッションを追加</button>
+        </div>
+        <p id="addMissionMsg" class="error-text hidden"></p>
+      </div>
+
+      <div class="card rose-border" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h3 style="margin:0; font-size:14px; font-weight:800; color:#BE123C;">進捗のリセット</h3>
+          <p style="margin:3px 0 0 0; font-size:12px; color:#64748B;">星・シール・クリア回数を最初に戻します</p>
+        </div>
+        <button id="openResetModalBtn" type="button" class="btn-danger-outline">リセットする</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Praise Modal -->
+  <div id="praiseModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="praiseEmoji" style="font-size:58px; line-height:1;">🎉</div>
+      <div id="praiseBadge" class="badge-pill amber">+⭐2 ゲット！</div>
+      <h2 id="praiseTitle" style="margin:0; font-size:20px; font-weight:900; line-height:1.3;">すごい！！じょうずにひけたね！</h2>
+      <p id="praiseBody" style="margin:0; font-size:14px; color:#475569; font-weight:600;"></p>
+      <div id="praiseExtra" class="modal-extra hidden"></div>
+      <button id="closePraiseBtn" type="button" class="modal-cta">やったね！つぎへ ✨</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-card plain">
+      <div style="font-size:40px; line-height:1;">⚠️</div>
+      <h3 style="margin:0; font-size:16px; font-weight:800;">ほんとうにリセットする？</h3>
+      <p style="margin:0; font-size:12px; color:#64748B;">あつめた星やシール、追加したミッションがぜんぶ初期状態にもどります。</p>
+      <div class="modal-btn-pair">
+        <button id="cancelResetBtn" type="button" style="padding:10px; border-radius:12px; border:none; background:#F1F5F9; color:#334155; font-weight:700; cursor:pointer;">やめる</button>
+        <button id="confirmResetBtn" type="button" style="padding:10px; border-radius:12px; border:none; background:#E11D48; color:#FFFFFF; font-weight:800; cursor:pointer;">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">保存しました</div>
+
+  <script>
+    (() => {
+      // --- Verified Missions (RADWIMPS Sparkle) ---
+      const DEFAULT_MISSIONS = [
+        {
+          id: 'sparkle-step1',
+          step: 'STEP 1',
+          title: 'まずは片手で！かんたんチャレンジ',
+          channel: '右手ピアノ（小学生でもひける簡単片手楽譜）',
+          tip: 'まずは 右手だけで OK！ゆっくり 1おんずつ おしてみよう',
+          url: 'https://www.youtube.com/watch?v=Pt6Ndx6uf6c',
+          firstStars: 2,
+          emoji: '🌱'
+        },
+        {
+          id: 'sparkle-step2',
+          step: 'STEP 2',
+          title: 'キラキラの「イントロ」に挑戦！',
+          channel: 'ばーんミュージック（0:03〜 ドレミ・ゆっくり）',
+          tip: 'YouTubeの再生速度を「0.75」にすると すごくひきやすいよ',
+          url: 'https://www.youtube.com/watch?v=xXKlaXNbctA&t=3s',
+          firstStars: 2,
+          emoji: '✨'
+        },
+        {
+          id: 'sparkle-step3',
+          step: 'STEP 3',
+          title: 'Aメロ「まだこの世界は」',
+          channel: 'ばーんミュージック（0:31〜 ドレミ・ゆっくり）',
+          tip: 'うたを こころの中で うたいながら ひいてみよう！',
+          url: 'https://www.youtube.com/watch?v=xXKlaXNbctA&t=31s',
+          firstStars: 2,
+          emoji: '🌤️'
+        },
+        {
+          id: 'sparkle-step4',
+          step: 'STEP 4',
+          title: '1サビ「運命だとか未来とかって」',
+          channel: 'ばーんミュージック（3:01〜 ドレミ・ゆっくり）',
+          tip: 'いちばん かっこいいところ！サビがひけたら だいせいこう！',
+          url: 'https://www.youtube.com/watch?v=xXKlaXNbctA&t=181s',
+          firstStars: 3,
+          emoji: '☄️'
+        },
+        {
+          id: 'sparkle-step5',
+          step: 'STEP 5',
+          title: '短めフルサイズを通しでひこう！',
+          channel: 'co piano（ドレミで弾ける簡単ピアノ）',
+          tip: 'さいごまで ひけたら たいしは スパークルマスター！',
+          url: 'https://www.youtube.com/watch?v=zuKvdFb_HS0',
+          firstStars: 3,
+          emoji: '👑'
+        }
+      ];
+
+      const STICKERS = [
+        { id: 's1', emoji: '☄️', name: 'ながれぼし', rarity: 'レア' },
+        { id: 's2', emoji: '🎹', name: 'きらきらピアノ', rarity: 'ノーマル' },
+        { id: 's3', emoji: '🌟', name: 'いちばんぼし', rarity: 'ノーマル' },
+        { id: 's4', emoji: '🌙', name: 'よぞらの月', rarity: 'ノーマル' },
+        { id: 's5', emoji: '🎵', name: 'ドレミの妖精', rarity: 'ノーマル' },
+        { id: 's6', emoji: '🚀', name: 'うちゅうロケット', rarity: 'レア' },
+        { id: 's7', emoji: '🌈', name: 'にじいろメロディ', rarity: 'レア' },
+        { id: 's8', emoji: '🦊', name: 'ピアニストぎつね', rarity: 'ノーマル' },
+        { id: 's9', emoji: '🐉', name: 'ほしぞらドラゴン', rarity: 'スーパーレア' },
+        { id: 's10', emoji: '🎧', name: 'おんがくめいじん', rarity: 'レア' },
+        { id: 's11', emoji: '🏆', name: 'れんしゅうチャンピオン', rarity: 'スーパーレア' },
+        { id: 's12', emoji: '👑', name: 'スパークルおうじ', rarity: 'スーパーレア' }
+      ];
+
+      const PRAISE_MESSAGES = [
+        { title: 'すごい！！キラキラの音だったよ！', body: '電子ピアノでちゃんと音が出せたね！たいし、めちゃくちゃかっこいい！' },
+        { title: 'やったね たいし！！だいせいこう！', body: 'あきらめずに れんしゅうしたの、ほんとうにえらいよ！' },
+        { title: 'おおっ！スパークルっぽくなってきた！', body: 'まえより どんどん じょうずになってるよ！つぎもたのしみだね！' },
+        { title: 'レベルアップ！！おんがくマスターへのみち！', body: 'まいにち少しずつ ひけると、あっというまに1きょくまるごとひけるよ！' }
+      ];
+
+      // --- Pure Canvas Confetti (Zero External CDN) ---
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const ctx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function burstConfetti(big = false) {
+        const count = big ? 95 : 60;
+        const colors = ['#FBBF24', '#38BDF8', '#F472B6', '#34D399', '#A78BFA', '#FB923C'];
+        const cx = confettiCanvas.width * 0.5;
+        const cy = confettiCanvas.height * 0.55;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.random() * Math.PI * 1.4) - Math.PI * 1.2;
+          const speed = 5 + Math.random() * (big ? 11 : 8);
+          confettiPieces.push({
+            x: cx + (Math.random() - 0.5) * 60,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            life: 1
+          });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter(p => p.life > 0.02 && p.y < confettiCanvas.height + 30);
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= 0.012;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // --- State & Storage ---
+      const STORAGE_KEY = 'taishi_sparkle_challenge_v1';
+
+      function defaultState() {
+        return {
+          stars: 0,
+          gachaTickets: 0,
+          gachaStarsConsumed: 0,
+          completedCounts: {},
+          practicingId: null,
+          stickers: [],
+          parentGoal: {
+            title: '好きなおやつ or ゲーム＋15分',
+            targetStars: 10
+          },
+          customMissions: [],
+          muted: false
+        };
+      }
+
+      let state = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...defaultState(),
+            ...parsed,
+            parentGoal: { ...defaultState().parentGoal, ...(parsed.parentGoal || {}) },
+            completedCounts: parsed.completedCounts || {},
+            stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
+            customMissions: Array.isArray(parsed.customMissions) ? parsed.customMissions : []
+          };
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getAllMissions() {
+        return [...DEFAULT_MISSIONS, ...state.customMissions];
+      }
+
+      // --- Web Audio API Celebratory Sounds ---
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playFanfare(type = 'praise') {
+        if (state.muted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const seq = type === 'gacha'
+          ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+          : [523.25, 659.25, 783.99, 1046.5];
+
+        seq.forEach((freq, idx) => {
+          const now = audioCtx.currentTime + idx * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx === seq.length - 1 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (idx === seq.length - 1 ? 0.55 : 0.22));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        });
+      }
+
+      // --- DOM Refs ---
+      const starCountEl = document.getElementById('starCount');
+      const clearedCountEl = document.getElementById('clearedCount');
+      const totalMissionsEl = document.getElementById('totalMissions');
+      const ticketCountEl = document.getElementById('ticketCount');
+      const ticketDotEl = document.getElementById('ticketDot');
+      const gachaGaugeLabel = document.getElementById('gachaGaugeLabel');
+      const gachaGaugeStep = document.getElementById('gachaGaugeStep');
+      const gachaGaugeBar = document.getElementById('gachaGaugeBar');
+      const muteBtn = document.getElementById('muteBtn');
+
+      const viewMissions = document.getElementById('view-missions');
+      const viewRewards = document.getElementById('view-rewards');
+      const viewParent = document.getElementById('view-parent');
+
+      const missionListEl = document.getElementById('missionList');
+      const miniGoalTitle = document.getElementById('miniGoalTitle');
+      const miniGoalRatio = document.getElementById('miniGoalRatio');
+      const miniGoalBar = document.getElementById('miniGoalBar');
+
+      const pullGachaBtn = document.getElementById('pullGachaBtn');
+      const gachaBtnTickets = document.getElementById('gachaBtnTickets');
+      const goalStatusBadge = document.getElementById('goalStatusBadge');
+      const rewardGoalName = document.getElementById('rewardGoalName');
+      const rewardGoalBar = document.getElementById('rewardGoalBar');
+      const rewardGoalSub = document.getElementById('rewardGoalSub');
+      const rewardGoalRatio = document.getElementById('rewardGoalRatio');
+      const stickerProgress = document.getElementById('stickerProgress');
+      const stickerGrid = document.getElementById('stickerGrid');
+
+      const goalTitleInput = document.getElementById('goalTitleInput');
+      const goalStarsInput = document.getElementById('goalStarsInput');
+      const saveGoalBtn = document.getElementById('saveGoalBtn');
+      const newTitleInput = document.getElementById('newTitleInput');
+      const newUrlInput = document.getElementById('newUrlInput');
+      const newTipInput = document.getElementById('newTipInput');
+      const newStarsInput = document.getElementById('newStarsInput');
+      const addMissionBtn = document.getElementById('addMissionBtn');
+      const addMissionMsg = document.getElementById('addMissionMsg');
+
+      const praiseModal = document.getElementById('praiseModal');
+      const praiseEmoji = document.getElementById('praiseEmoji');
+      const praiseBadge = document.getElementById('praiseBadge');
+      const praiseTitle = document.getElementById('praiseTitle');
+      const praiseBody = document.getElementById('praiseBody');
+      const praiseExtra = document.getElementById('praiseExtra');
+      const closePraiseBtn = document.getElementById('closePraiseBtn');
+
+      const resetModal = document.getElementById('resetModal');
+      const openResetModalBtn = document.getElementById('openResetModalBtn');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // --- Render ---
+      function renderAll() {
+        const missions = getAllMissions();
+        const clearedUnique = missions.filter(m => (state.completedCounts[m.id] || 0) > 0).length;
+
+        starCountEl.textContent = String(state.stars);
+        clearedCountEl.textContent = String(clearedUnique);
+        totalMissionsEl.textContent = String(missions.length);
+        ticketCountEl.textContent = String(state.gachaTickets);
+        gachaBtnTickets.textContent = String(state.gachaTickets);
+        muteBtn.textContent = state.muted ? '🔇' : '🔊';
+
+        if (state.gachaTickets > 0) {
+          ticketDotEl.textContent = String(state.gachaTickets);
+          ticketDotEl.classList.remove('hidden');
+        } else {
+          ticketDotEl.classList.add('hidden');
+        }
+
+        const progressTowardNext = state.stars - state.gachaStarsConsumed;
+        const remainder = Math.max(0, Math.min(3, progressTowardNext));
+        const leftForGacha = Math.max(0, 3 - remainder);
+        gachaGaugeStep.textContent = `${remainder} / 3`;
+        gachaGaugeBar.style.width = `${Math.round((remainder / 3) * 100)}%`;
+        gachaGaugeLabel.textContent = state.gachaTickets > 0
+          ? `🎁 ごほうびガチャが ${state.gachaTickets}かい まわせるよ！`
+          : `つぎの ごほうびガチャ まで あと ⭐${leftForGacha}！`;
+
+        const target = Math.max(1, Number(state.parentGoal.targetStars) || 10);
+        const goalPct = Math.min(100, Math.round((state.stars / target) * 100));
+        const remainingGoal = Math.max(0, target - state.stars);
+
+        miniGoalTitle.textContent = state.parentGoal.title;
+        miniGoalRatio.textContent = `${state.stars} / ${target} ⭐`;
+        miniGoalBar.style.width = `${goalPct}%`;
+
+        rewardGoalName.textContent = state.parentGoal.title;
+        rewardGoalRatio.textContent = `${state.stars} / ${target} ⭐`;
+        rewardGoalBar.style.width = `${goalPct}%`;
+        if (remainingGoal === 0) {
+          goalStatusBadge.textContent = '🎉 ゲット！';
+          goalStatusBadge.className = 'badge-pill emerald';
+          rewardGoalSub.textContent = 'おうちの人に 見せて ごほうびをもらおう！';
+        } else {
+          goalStatusBadge.textContent = 'チャレンジ中';
+          goalStatusBadge.className = 'badge-pill amber';
+          rewardGoalSub.textContent = `あと ⭐${remainingGoal}こ で ゲット！`;
+        }
+
+        pullGachaBtn.disabled = state.gachaTickets <= 0;
+
+        renderMissions(missions);
+        renderStickers();
+      }
+
+      function renderMissions(missions) {
+        missionListEl.innerHTML = missions.map(m => {
+          const count = state.completedCounts[m.id] || 0;
+          const isCleared = count > 0;
+          const isPracticing = state.practicingId === m.id;
+          const nextReward = isCleared ? 1 : m.firstStars;
+          const cardClass = isPracticing ? 'mission-card is-practicing' : isCleared ? 'mission-card is-cleared' : 'mission-card';
+          const doneClass = isPracticing ? 'btn-done is-practicing' : isCleared ? 'btn-done is-cleared' : 'btn-done';
+
+          return `
+            <article class="${cardClass}">
+              <div class="mission-head">
+                <div class="mission-left">
+                  <span class="mission-emoji">${isCleared ? '⭐' : escapeHtml(m.emoji || '🎵')}</span>
+                  <div>
+                    <div class="mission-meta">
+                      <span class="step-pill">${escapeHtml(m.step)}</span>
+                      ${isCleared ? `<span class="cleared-tag">クリア ${count}かい！</span>` : ''}
+                      ${isPracticing ? `<span class="practicing-tag">🔥 れんしゅう中！</span>` : ''}
+                    </div>
+                    <h3 class="mission-title">${escapeHtml(m.title)}</h3>
+                  </div>
+                </div>
+                <span class="reward-pill">+⭐${nextReward}</span>
+              </div>
+              <p class="mission-channel">📺 ${escapeHtml(m.channel)}</p>
+              ${m.tip ? `<p class="mission-tip">💡 ${escapeHtml(m.tip)}</p>` : ''}
+              <div class="mission-actions">
+                <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" data-watch-id="${escapeHtml(m.id)}" class="btn-watch watch-btn">
+                  <span>▶️</span><span>動画でれんしゅう</span>
+                </a>
+                <button type="button" data-done-id="${escapeHtml(m.id)}" class="${doneClass} done-btn">
+                  <span>🎉</span><span>${isCleared ? 'もういちど できた！' : 'できたね！'}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderStickers() {
+        stickerProgress.textContent = `${state.stickers.length} / ${STICKERS.length}`;
+        stickerGrid.innerHTML = STICKERS.map(st => {
+          const owned = state.stickers.includes(st.id);
+          const rClass = !owned ? 'rarity-tag' : st.rarity === 'スーパーレア' ? 'rarity-tag sr' : st.rarity === 'レア' ? 'rarity-tag rare' : 'rarity-tag';
+          return `
+            <div class="sticker-item${owned ? ' owned' : ''}">
+              <div class="sticker-emoji">${owned ? st.emoji : '❓'}</div>
+              <div class="sticker-name">${owned ? st.name : '？？？'}</div>
+              <span class="${rClass}">${st.rarity}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // --- Actions ---
+      function setTab(tab) {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        viewMissions.classList.toggle('hidden', tab !== 'missions');
+        viewRewards.classList.toggle('hidden', tab !== 'rewards');
+        viewParent.classList.toggle('hidden', tab !== 'parent');
+
+        if (tab === 'parent') {
+          goalTitleInput.value = state.parentGoal.title;
+          goalStarsInput.value = String(state.parentGoal.targetStars);
+        }
+      }
+
+      function openPraiseModal({ emoji, badge, title, body, extra }) {
+        praiseEmoji.textContent = emoji;
+        praiseBadge.textContent = badge;
+        praiseTitle.textContent = title;
+        praiseBody.textContent = body;
+        if (extra) {
+          praiseExtra.textContent = extra;
+          praiseExtra.classList.remove('hidden');
+        } else {
+          praiseExtra.classList.add('hidden');
+        }
+        praiseModal.classList.remove('hidden');
+      }
+
+      function closePraiseModal() {
+        praiseModal.classList.add('hidden');
+      }
+
+      function completeMission(missionId) {
+        const mission = getAllMissions().find(m => m.id === missionId);
+        if (!mission) return;
+
+        const prevCount = state.completedCounts[missionId] || 0;
+        const gained = prevCount === 0 ? mission.firstStars : 1;
+        state.completedCounts[missionId] = prevCount + 1;
+        state.stars += gained;
+        if (state.practicingId === missionId) {
+          state.practicingId = null;
+        }
+
+        let newTickets = 0;
+        while (state.stars - state.gachaStarsConsumed >= 3) {
+          state.gachaStarsConsumed += 3;
+          state.gachaTickets += 1;
+          newTickets += 1;
+        }
+
+        saveState();
+        renderAll();
+        playFanfare('praise');
+        burstConfetti(prevCount === 0);
+
+        const msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        const extra = newTickets > 0
+          ? `🎁 やったー！ごほうびガチャけんを ${newTickets}まい ゲットしたよ！「ごほうび」タブでまわしてみよう！`
+          : '';
+
+        openPraiseModal({
+          emoji: prevCount === 0 ? '🌟' : '🎉',
+          badge: `「${mission.step}」クリア！ +⭐${gained}`,
+          title: msg.title,
+          body: msg.body,
+          extra
+        });
+      }
+
+      function pullGacha() {
+        if (state.gachaTickets <= 0) return;
+        state.gachaTickets -= 1;
+
+        const unowned = STICKERS.filter(s => !state.stickers.includes(s.id));
+        const pool = unowned.length > 0 ? unowned : STICKERS;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        const isNew = !state.stickers.includes(picked.id);
+        if (isNew) {
+          state.stickers.push(picked.id);
+        }
+
+        saveState();
+        renderAll();
+        playFanfare('gacha');
+        burstConfetti(true);
+
+        openPraiseModal({
+          emoji: picked.emoji,
+          badge: `${picked.rarity}シール${isNew ? ' NEW!' : ''}`,
+          title: `「${picked.name}」をゲット！`,
+          body: isNew
+            ? 'ほしぞらシールずかんに あたらしいシールが ふえたよ！'
+            : 'ぜんぶのシールを あつめたよ！たいしは ほんもののピアノマスターだね！',
+          extra: `シールずかん：${state.stickers.length} / ${STICKERS.length}`
+        });
+      }
+
+      // --- Event Listeners ---
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      muteBtn.addEventListener('click', () => {
+        state.muted = !state.muted;
+        saveState();
+        renderAll();
+      });
+
+      missionListEl.addEventListener('click', (e) => {
+        const watchBtn = e.target.closest('.watch-btn');
+        if (watchBtn) {
+          state.practicingId = watchBtn.dataset.watchId;
+          saveState();
+          renderAll();
+          return;
+        }
+        const doneBtn = e.target.closest('.done-btn');
+        if (doneBtn) {
+          completeMission(doneBtn.dataset.doneId);
+        }
+      });
+
+      pullGachaBtn.addEventListener('click', pullGacha);
+      closePraiseBtn.addEventListener('click', closePraiseModal);
+      praiseModal.addEventListener('click', (e) => {
+        if (e.target === praiseModal) closePraiseModal();
+      });
+
+      saveGoalBtn.addEventListener('click', () => {
+        const title = goalTitleInput.value.trim();
+        const stars = Math.max(3, Math.min(100, Number(goalStarsInput.value) || 10));
+        if (title) state.parentGoal.title = title;
+        state.parentGoal.targetStars = stars;
+        saveState();
+        renderAll();
+        showToast('おうちごほうびを ほぞんしました！');
+      });
+
+      addMissionBtn.addEventListener('click', () => {
+        const title = newTitleInput.value.trim();
+        const url = newUrlInput.value.trim();
+        const tip = newTipInput.value.trim();
+        const firstStars = Number(newStarsInput.value) || 3;
+
+        if (!title || !url || !/^https?:\/\//i.test(url)) {
+          addMissionMsg.textContent = 'ミッション名と https:// から始まるURLを入力してください。';
+          addMissionMsg.classList.remove('hidden');
+          return;
+        }
+        addMissionMsg.classList.add('hidden');
+
+        const nextStepNum = getAllMissions().length + 1;
+        state.customMissions.push({
+          id: 'custom-' + Date.now(),
+          step: `STEP ${nextStepNum}`,
+          title,
+          channel: 'おうちで追加した練習動画',
+          tip: tip || 'ゆっくり じぶんのペースで ひいてみよう！',
+          url,
+          firstStars,
+          emoji: '🎵'
+        });
+        saveState();
+        renderAll();
+
+        newTitleInput.value = '';
+        newUrlInput.value = '';
+        newTipInput.value = '';
+        showToast('新しいミッションを追加しました！');
+        setTab('missions');
+      });
+
+      openResetModalBtn.addEventListener('click', () => resetModal.classList.remove('hidden'));
+      cancelResetBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
+      confirmResetBtn.addEventListener('click', () => {
+        state = defaultState();
+        saveState();
+        renderAll();
+        resetModal.classList.add('hidden');
+        showToast('進捗をリセットしました');
+        setTab('missions');
+      });
+
+      // --- Init ---
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
